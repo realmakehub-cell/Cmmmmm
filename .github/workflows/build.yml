@@ -3,16 +3,15 @@ on: [push, workflow_dispatch]
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v4
 
       - name: Setup Theos
         run: |
-          brew install ldid xz
+          brew install ldid xz make
           git clone --recursive https://github.com/theos/theos.git $HOME/theos
-          export THEOS=$HOME/theos
           echo "THEOS=$HOME/theos" >> $GITHUB_ENV
 
       - name: Build Tweak
@@ -22,10 +21,9 @@ jobs:
 
       - name: Extract Dylib
         run: |
-          # Theos build ra file .deb, tao bóc cái dylib ra cho mày
           mkdir -p output
+          # Tìm file dylib trong thư mục build của theos và copy ra ngoài
           find .theos -name "*.dylib" -exec cp {} output/payload.dylib \;
-          # Rename nếu cần
           ls -la output/
 
       - name: Upload Dylib Artifact
