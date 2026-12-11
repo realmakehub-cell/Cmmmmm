@@ -1,0 +1,9 @@
+Package: com.vex.robloxhud
+Name: VexHUD
+Depends: mobilesubstrate
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Rainbow HUD for Roblox
+Maintainer: Vex
+Author: Vex
+Section: Tweaks
